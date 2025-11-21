@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.airline.Controller.MainController" fx:id="mainContainer"
+      spacing="25" style="-fx-padding: 20; -fx-background-color: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);">
+
+    <!-- Modern Header -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="AIRLINE RESERVATION SYSTEM"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Professional Flight Management Solution"
+                   style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- Menu Buttons -->
+        <HBox spacing="10">
+            <Button text="Customers" onAction="#showCustomerManagement"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-padding: 10 20;"/>
+            <Button text="Flights" onAction="#showFlightDetails"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-padding: 10 20;"/>
+            <Button text="Reservations" onAction="#showReservation"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-padding: 10 20;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Stats Grid -->
+    <VBox spacing="15">
+        <Label text="SYSTEM OVERVIEW"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <GridPane fx:id="statsGrid" hgap="20" vgap="20">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints percentHeight="50"/>
+                <RowConstraints percentHeight="50"/>
+            </rowConstraints>
+        </GridPane>
+    </VBox>
+
+    <!-- TEAM MEMBER DASHBOARDS SECTION -->
+    <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25;">
+        <Label text="TEAM MEMBER DASHBOARDS"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <Label text="Click on any team member to access their specialized dashboard"
+               style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints percentHeight="33"/>
+                <RowConstraints percentHeight="33"/>
+                <RowConstraints percentHeight="33"/>
+            </rowConstraints>
+
+            <!-- Row 1 -->
+            <Button text="Member 1 Dashboard" onAction="#showMember1Dashboard"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Button text="Member 2 Dashboard" onAction="#showMember2Dashboard"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Button text="Member 3 Dashboard" onAction="#showMember3Dashboard"
+                    style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+            <!-- Row 2 -->
+            <Button text="Member 4 Dashboard" onAction="#showMember4Dashboard"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <Button text="Member 5 Dashboard" onAction="#showMember5Dashboard"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Button text="Member 6 Dashboard" onAction="#showMember6Dashboard"
+                    style="-fx-background-color: #1abc9c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+            <!-- Row 3 - New row for Member 7 -->
+            <Button text="Member 7 Dashboard" onAction="#showMember7Dashboard"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 15 20;"
+                    GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Main Content Area -->
+    <HBox spacing="20" alignment="TOP_CENTER">
+        <!-- Left Column - Progress Section -->
+        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25;"
+              prefWidth="400">
+            <Label text="RESERVATION PROGRESS"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <VBox spacing="10" alignment="CENTER">
+                <ProgressBar fx:id="progressBar" prefWidth="350" prefHeight="20"/>
+                <ProgressIndicator fx:id="progressIndicator" prefWidth="60" prefHeight="60"/>
+                <Button fx:id="reservationButton" text="START RESERVATION PROCESS"
+                        onAction="#startReservationProcess"
+                        prefWidth="350"/>
+            </VBox>
+        </VBox>
+
+        <!-- Right Column - Today's Flights -->
+        <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25;"
+              prefWidth="500">
+            <Label text="TODAYS FLIGHTS"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+            <VBox fx:id="flightsContainer" spacing="10"/>
+        </VBox>
+    </HBox>
+
+</VBox>

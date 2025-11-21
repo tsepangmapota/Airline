@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.airline.Controller.Member3Controller" fx:id="mainContainer"
+      spacing="20" style="-fx-padding: 20; -fx-background-color: linear-gradient(to bottom, #2ecc71 0%, #27ae60 100%);">
+
+    <!-- Header -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="🎫 MEMBER 3 - RESERVATIONS"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Reservation System Analyst | Complete Booking Management"
+                   style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="← Back to Main" onAction="#goBackToMain"
+                style="-fx-background-color: white; -fx-text-fill: #2ecc71; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 20;"/>
+    </HBox>
+
+    <!-- Reservation Statistics -->
+    <HBox spacing="20" alignment="CENTER">
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;" alignment="CENTER" prefWidth="200">
+            <Label text="Today's Bookings" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="todayBookingsLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+        </VBox>
+
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;" alignment="CENTER" prefWidth="200">
+            <Label text="Confirmed" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="confirmedLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+        </VBox>
+
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;" alignment="CENTER" prefWidth="200">
+            <Label text="Waiting List" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="waitingLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+        </VBox>
+
+        <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 20;" alignment="CENTER" prefWidth="200">
+            <Label text="Today's Revenue" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+            <Label fx:id="revenueLabel" text="₹0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #f39c12;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Search and Actions -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Search:" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+        <TextField fx:id="searchField" promptText="Search by reservation ID, flight, or customer" prefWidth="250"/>
+        <Button text="🔍 Search" onAction="#handleSearch"
+                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="➕ New Reservation" onAction="#handleNewReservation"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="✅ Confirm" onAction="#handleConfirmReservation"
+                style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="❌ Cancel" onAction="#handleCancelReservation"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="📊 Analytics" onAction="#handleBookingAnalytics"
+                style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="🔄 Refresh" onAction="#handleRefresh"
+                style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Reservation Table -->
+    <VBox spacing="10">
+        <Label text="Reservation Management" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <TableView fx:id="reservationTable" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colReservationId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colFlightCode" text="Flight" prefWidth="80"/>
+                <TableColumn fx:id="colCustomerCode" text="Cust Code" prefWidth="80"/>
+                <TableColumn fx:id="colSeatClass" text="Class" prefWidth="70"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>
