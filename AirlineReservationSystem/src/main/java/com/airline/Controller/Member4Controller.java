@@ -21,7 +21,6 @@ import java.util.ResourceBundle;
 
 public class Member4Controller implements Initializable {
 
-
     @FXML private VBox mainContainer;
     @FXML private TableView<Reservation> cancellationTable;
     @FXML private TableColumn<Reservation, Integer> colReservationId;
