@@ -20,6 +20,7 @@ import java.util.ResourceBundle;
 
 public class Member5Controller implements Initializable {
 
+
     @FXML private VBox mainContainer;
     @FXML private TableView<FlightFare> fareTable;
     @FXML private TableColumn<FlightFare, String> colFlightCode;
